@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hola Mundo</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #07090f;
+      color: #f8fafc;
+      font-family: system-ui, -apple-system, sans-serif;
+      overflow: hidden;
+      position: relative;
+    }
+    .halo {
+      position: absolute;
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      background: conic-gradient(
+        from 0deg,
+        #38bdf8,
+        #a855f7,
+        #f43f5e,
+        #22d3ee,
+        #38bdf8
+      );
+      filter: blur(55px);
+      opacity: 0.72;
+      animation: girar 9s linear infinite;
+      z-index: 0;
+    }
+    .halo::after {
+      content: "";
+      position: inset 0;
+      inset: 42px;
+      border-radius: 50%;
+      background: #07090f;
+    }
+    h1 {
+      position: relative;
+      z-index: 1;
+      font-size: clamp(2.4rem, 8vw, 4.5rem);
+      letter-spacing: 0.04em;
+      text-shadow: 0 0 28px rgba(56, 189, 248, 0.45);
+    }
+    @keyframes girar {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="halo" aria-hidden="true"></div>
+  <h1>Hola Mundo</h1>
+</body>
+</html>
